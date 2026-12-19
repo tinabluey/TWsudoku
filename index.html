@@ -92,8 +92,8 @@ dialog>button{margin:9px auto;width:100%;padding:13px}
 }
 
 /* Show the union of the rows and columns of all matching animals. */
-#board .cross:not(.wrong){background:#f6fafe}
-#board .cross.fixed:not(.wrong){background:#e8f0fd}
+#board .cross:not(.wrong){background:#fff8d7}
+#board .cross.fixed:not(.wrong){background:#ffefb5}
 #board .same:not(.wrong){background:#ffdf92;box-shadow:inset 0 0 0 clamp(2px,.28vmin,4px) #f29c3e}
 #board .same.selected:not(.wrong){background:#ffdf92;box-shadow:inset 0 0 0 clamp(3px,.52vmin,7px) #3878da}
 #board .same.wrong{box-shadow:inset 0 0 0 5px #ffcc7e}
@@ -270,7 +270,7 @@ $('daily').onclick=()=>load('daily')
 $('action').onclick=()=>mode==='free'?choose():records()
 $('level').onclick=choose
 $('lang').onclick=()=>{en=!en;write('en',en);render()}
-$('help').onclick=()=>popup(t('怎麼玩？','How to play'),'<p>'+t('每一列、每一行和每個 3 × 3 宮格都要放入九隻不同的動物。先點空格再選角色，可單次填入。先點選單角色，可連續點空格放置。點其他角色可切換，再點已選角色即可取消連放。</p><p>淡藍底是原題。點棋盤或選單上的動物，黃色標出相同動物，淺藍色標出牠們的行和列。填滿後會標出錯格。','Each row, column and 3 × 3 box needs all nine animals. Tap a cell first to fill it once. Pick an animal first to fill multiple empty cells. Pick another to switch or tap the same button to stop.</p><p>Blue clues are fixed. Matching animals appear in yellow, their rows and columns in pale blue. Errors appear when full.')+'</p><p>'+t('自由遊玩隨機抽難度。每日挑戰於台灣時間午夜更新，可從紀錄補玩，點每日挑戰回到今天。紀錄只存在此瀏覽器。','Free Play picks a random difficulty. Open History to play past dates. Tap Daily Challenge for today. Puzzles refresh at midnight in Taiwan. Records stay in this browser.')+'</p>')
+$('help').onclick=()=>popup(t('怎麼玩？','How to play'),'<p>'+t('每一列、每一行和每個 3 × 3 宮格都要放入九隻不同的動物。先點空格再選角色，可單次填入。先點選單角色，可連續點空格放置。點其他角色可切換，再點已選角色即可取消連放。</p><p>淡藍底是原題。點棋盤或選單上的動物，黃色標出相同動物，淡黃色標出牠們的行和列。填滿後會標出錯格。','Each row, column and 3 × 3 box needs all nine animals. Tap a cell first to fill it once. Pick an animal first to fill multiple empty cells. Pick another to switch or tap the same button to stop.</p><p>Blue clues are fixed. Matching animals appear in yellow, their rows and columns in pale yellow. Errors appear when full.')+'</p><p>'+t('自由遊玩隨機抽難度。每日挑戰於台灣時間午夜更新，可從紀錄補玩，點每日挑戰回到今天。紀錄只存在此瀏覽器。','Free Play picks a random difficulty. Open History to play past dates. Tap Daily Challenge for today. Puzzles refresh at midnight in Taiwan. Records stay in this browser.')+'</p>')
 $('undo').onclick=()=>{let [i,n]=game.history.pop();selected=focusAnimal?-1:i;editing=!focusAnimal&&!n;game.cells[i]=n;save();render()}
 $('reset').onclick=()=>popup(t('清空這題的進度？','Clear this puzzle?'),'',[[t('重新開始','Restart'),()=>{game.cells=game.base.slice();game.history=[];game.seconds=0;selected=-1;focusAnimal=0;editing=false;save();render()},true]])
 document.addEventListener('keydown',e=>{if(modal.open)return;if(focusAnimal&&e.key==='Escape'){focusAnimal=0;render();return}if(/^[1-9]$/.test(e.key))place(+e.key);if(['Delete','Backspace'].includes(e.key))place(0)})
