@@ -198,8 +198,8 @@ function records(month=dateKey.slice(0,7)){
 }
 let focusAnimal=0,editing=false
 function selectCell(i){
- if(focusAnimal&&!game.done){
-  if(!game.cells[i]){selected=i;place(focusAnimal)}
+ if(focusAnimal&&!game.done&&!game.cells[i]){
+  selected=i;place(focusAnimal)
   return
  }
  focusAnimal=0
